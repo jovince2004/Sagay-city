@@ -1,0 +1,18 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  intro?: string;
+}
+const { eyebrow, title, intro } = Astro.props;
+---
+
+<header data-page-header class="relative isolate overflow-hidden bg-navy-900 text-shell-100">
+  <div class="absolute -right-20 -top-20 -z-10 h-72 w-72 rounded-full bg-reef-500/30 blur-3xl"></div>
+  <div class="absolute -bottom-24 left-10 -z-10 h-56 w-56 rounded-full bg-coral-500/20 blur-3xl"></div>
+  <div class="mx-auto max-w-6xl px-5 py-16 md:py-24">
+    <p class="text-sm font-bold uppercase tracking-widest text-reef-400">{eyebrow}</p>
+    <h1 class="mt-3 text-4xl font-bold md:text-6xl">{title}</h1>
+    {intro && <p class="mt-4 max-w-2xl text-lg text-shell-200">{intro}</p>}
+  </div>
+</header>

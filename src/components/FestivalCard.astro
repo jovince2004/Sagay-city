@@ -1,0 +1,53 @@
+---
+interface Props {
+  festival: {
+    slug: string;
+    name: string;
+    month: string;
+    dateText: string;
+    venue: string;
+    category: string;
+    image?: string;
+    description: string;
+    tone: string;
+  };
+  layout?: "stacked" | "wide";
+}
+const { festival, layout = "stacked" } = Astro.props;
+const wide = layout === "wide";
+
+const tones: Record<string, string> = {
+  teal: "from-reef-600 to-navy-800",
+  coral: "from-coral-600 to-navy-800",
+  navy: "from-navy-700 to-navy-950",
+};
+---
+
+<article id={festival.slug} class:list={["reveal flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface", wide && "sm:flex-row"]}>
+  {festival.image ? (
+    <div class:list={["relative shrink-0", wide ? "sm:w-44" : "aspect-[4/3]"]}>
+      <img
+        src={festival.image}
+        alt={festival.name}
+        class:list={["h-full w-full object-cover", wide ? "min-h-48 sm:min-h-full" : ""]}
+        loading="lazy"
+      />
+      <span class="absolute left-4 top-4 rounded-full bg-navy-950/80 px-3 py-1 text-xs font-bold uppercase tracking-wider text-shell-100">
+        {festival.category}
+      </span>
+    </div>
+  ) : (
+    <div class:list={["flex shrink-0 flex-col justify-end bg-gradient-to-br p-6 text-shell-50", wide ? "sm:w-44" : "h-36", tones[festival.tone]]}>
+      <p class="text-xs font-bold uppercase tracking-widest text-shell-100">{festival.category}</p>
+      <p class="mt-2 font-display text-2xl font-bold leading-tight">{festival.month}</p>
+    </div>
+  )}
+  <div class="flex-1 p-6">
+    <h3 class="text-xl font-bold">{festival.name}</h3>
+    <dl class="mt-3 space-y-1 text-sm">
+      <div class="flex gap-2"><dt class="font-bold text-accent">When</dt><dd>{festival.dateText}</dd></div>
+      <div class="flex gap-2"><dt class="font-bold text-accent">Where</dt><dd>{festival.venue}</dd></div>
+    </dl>
+    <p class="mt-4 text-muted">{festival.description}</p>
+  </div>
+</article>

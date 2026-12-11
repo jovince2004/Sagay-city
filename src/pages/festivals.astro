@@ -1,44 +1,64 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Section from "../components/Section.astro";
+import FestivalCard from "../components/FestivalCard.astro";
+import { festivals } from "../data/festivals.js";
+import { etiquette, tips } from "../data/etiquette.js";
 
-const festivals = [
-  { name: "Sinigayan Festival", season: "March", description: "Sagay's signature thanksgiving celebration honoring the sea and community." },
-  { name: "Margaha Festival", season: "City celebration", description: "A cultural showcase of local identity, creativity and civic pride." },
-];
+const calendar = [...festivals].sort((a, b) => a.monthOrder - b.monthOrder);
 ---
 
-<BaseLayout title="Festivals & Cultural Calendar">
-  <section class="relative overflow-hidden bg-navy-900 text-shell-100">
-    <div class="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-reef-500/30 blur-3xl"></div>
-    <div class="relative mx-auto max-w-6xl px-5 py-16 md:py-24">
-      <p class="text-sm font-bold uppercase tracking-widest text-reef-400">Celebrate</p>
-      <h1 class="mt-3 text-4xl font-bold md:text-6xl">Festivals & Cultural Calendar</h1>
-      <p class="mt-4 max-w-2xl text-lg text-shell-200">Music, color and thanksgiving through the Sagay year.</p>
-    </div>
-  </section>
+<BaseLayout title="Festivals & Cultural Calendar" description="Sinigayan, Margaha Film Festival and the church feasts of Sagay City, Negros Occidental.">
+  <PageHeader
+    eyebrow="Celebrate"
+    title="Festivals & Cultural Calendar"
+    intro="Cinema by the sea, a festival named after a shell, and feasts that fill the churches of Sagay."
+  />
 
-  <section class="mx-auto max-w-6xl px-5 py-16">
-    <p class="text-sm font-bold uppercase tracking-widest text-accent">Celebrate</p>
-    <h2 class="mt-2 text-3xl font-bold">Annual Festivals</h2>
-    <ul class="mt-8 grid gap-5 sm:grid-cols-2">
-      {festivals.map((festival) => (
-        <li class="rounded-2xl border border-line bg-surface p-6">
-          <p class="text-xs font-bold uppercase tracking-wider text-accent">{festival.season}</p>
-          <h3 class="mt-3 font-display text-xl font-bold">{festival.name}</h3>
-          <p class="mt-3 text-sm leading-6 text-muted">{festival.description}</p>
+  <Section eyebrow="Year at a glance" title="Cultural calendar">
+    <ol class="reveal grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {calendar.map((f) => (
+        <li>
+          <a href={`#${f.slug}`} class="block h-full rounded-xl border border-line bg-surface p-4 hover:border-accent">
+            <span class="text-sm font-bold uppercase tracking-wider text-accent">{f.month}</span>
+            <span class="mt-1 block font-display text-lg font-bold">{f.name}</span>
+          </a>
         </li>
       ))}
-    </ul>
-  </section>
+    </ol>
+  </Section>
 
-  <section class="bg-surface py-16">
-    <div class="mx-auto max-w-6xl px-5">
-      <h2 class="text-3xl font-bold">Visitor Etiquette &amp; Travel Tips</h2>
-      <div class="mt-6 grid gap-4 md:grid-cols-3">
-        <p class="rounded-xl border border-line bg-page p-5 text-muted">Dress comfortably and respectfully, especially in cultural and community venues.</p>
-        <p class="rounded-xl border border-line bg-page p-5 text-muted">Carry reusable bottles and keep beaches, reefs and trails free of waste.</p>
-        <p class="rounded-xl border border-line bg-page p-5 text-muted">Ask permission before taking photographs of people or private property.</p>
+  <Section eyebrow={`${festivals.length} annual events`} title="Festival showcase" tone="surface">
+    <div class="grid gap-6 lg:grid-cols-2">
+      {calendar.map((festival) => <FestivalCard festival={festival} layout="wide" />)}
+    </div>
+  </Section>
+
+  <Section id="etiquette" eyebrow="Be a good guest" title="Visitor Etiquette & Travel Tips">
+    <div class="grid gap-10 md:grid-cols-2">
+      <div>
+        <h3 class="text-2xl font-bold">Etiquette</h3>
+        <ul class="mt-5 space-y-4">
+          {etiquette.map((item) => (
+            <li class="reveal rounded-xl border border-line bg-surface p-4">
+              <p class="font-bold">{item.title}</p>
+              <p class="mt-1 text-muted">{item.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-2xl font-bold">Travel tips</h3>
+        <ul class="mt-5 space-y-4">
+          {tips.map((item) => (
+            <li class="reveal rounded-xl border border-line bg-surface p-4">
+              <p class="font-bold">{item.title}</p>
+              <p class="mt-1 text-muted">{item.text}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
-  </section>
+  </Section>
 </BaseLayout>
