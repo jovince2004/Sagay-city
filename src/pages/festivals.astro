@@ -1,0 +1,44 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const festivals = [
+  { name: "Sinigayan Festival", season: "March", description: "Sagay's signature thanksgiving celebration honoring the sea and community." },
+  { name: "Margaha Festival", season: "City celebration", description: "A cultural showcase of local identity, creativity and civic pride." },
+];
+---
+
+<BaseLayout title="Festivals & Cultural Calendar">
+  <section class="relative overflow-hidden bg-navy-900 text-shell-100">
+    <div class="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-reef-500/30 blur-3xl"></div>
+    <div class="relative mx-auto max-w-6xl px-5 py-16 md:py-24">
+      <p class="text-sm font-bold uppercase tracking-widest text-reef-400">Celebrate</p>
+      <h1 class="mt-3 text-4xl font-bold md:text-6xl">Festivals & Cultural Calendar</h1>
+      <p class="mt-4 max-w-2xl text-lg text-shell-200">Music, color and thanksgiving through the Sagay year.</p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-5 py-16">
+    <p class="text-sm font-bold uppercase tracking-widest text-accent">Celebrate</p>
+    <h2 class="mt-2 text-3xl font-bold">Annual Festivals</h2>
+    <ul class="mt-8 grid gap-5 sm:grid-cols-2">
+      {festivals.map((festival) => (
+        <li class="rounded-2xl border border-line bg-surface p-6">
+          <p class="text-xs font-bold uppercase tracking-wider text-accent">{festival.season}</p>
+          <h3 class="mt-3 font-display text-xl font-bold">{festival.name}</h3>
+          <p class="mt-3 text-sm leading-6 text-muted">{festival.description}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="bg-surface py-16">
+    <div class="mx-auto max-w-6xl px-5">
+      <h2 class="text-3xl font-bold">Visitor Etiquette &amp; Travel Tips</h2>
+      <div class="mt-6 grid gap-4 md:grid-cols-3">
+        <p class="rounded-xl border border-line bg-page p-5 text-muted">Dress comfortably and respectfully, especially in cultural and community venues.</p>
+        <p class="rounded-xl border border-line bg-page p-5 text-muted">Carry reusable bottles and keep beaches, reefs and trails free of waste.</p>
+        <p class="rounded-xl border border-line bg-page p-5 text-muted">Ask permission before taking photographs of people or private property.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

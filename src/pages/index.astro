@@ -1,16 +1,74 @@
 ---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const highlights = [
+  { title: "Carbin Reef", kind: "Marine landmark", description: "A restored reef ecosystem and iconic sandbar in the Sagay Marine Reserve." },
+  { title: "Suyac Island Mangrove", kind: "Nature park", description: "Walk through a protected mangrove forest alive with birds and coastal wildlife." },
+  { title: "Sinigayan Festival", kind: "Culture", description: "Celebrate Sagay's sea, harvest and community through music and color." },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title="Home">
+  <!-- 1. Hero -->
+  <section class="relative isolate overflow-hidden bg-navy-900 text-shell-100">
+    <div class="absolute -right-24 -top-24 -z-10 h-96 w-96 rounded-full bg-reef-500/30 blur-3xl"></div>
+    <div class="absolute -bottom-32 left-0 -z-10 h-80 w-80 rounded-full bg-coral-500/20 blur-3xl"></div>
+    <div class="mx-auto max-w-6xl px-5 py-24 md:py-36">
+      <p class="text-sm font-bold uppercase tracking-widest text-reef-400">Negros Occidental, Philippines</p>
+      <h1 class="mt-4 text-5xl font-bold leading-tight md:text-7xl">Sagay City</h1>
+      <p class="mt-5 max-w-xl text-lg text-shell-200 md:text-xl">
+        Where a protected reef, living mangroves and the Sinigayan festival beat meet the sea.
+      </p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a href="/landmarks" class="rounded-full bg-cta px-7 py-3 font-bold text-on-cta transition-colors hover:bg-cta-hover">
+          Explore the Reserve
+        </a>
+        <a href="/festivals" class="rounded-full border border-shell-300/40 px-7 py-3 font-medium hover:border-reef-400 hover:text-reef-400">
+          See Festivals
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Destination Overview -->
+  <section class="mx-auto max-w-6xl px-5 py-20">
+    <div class="grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+      <div>
+        <p class="text-sm font-bold uppercase tracking-widest text-accent">About Sagay</p>
+        <h2 class="mt-3 text-3xl font-bold md:text-4xl">A city shaped by sea and community</h2>
+      </div>
+      <p class="text-lg leading-8 text-muted">
+        Sagay was originally called Argüelles when Lt. Francisco Rodríguez and Basilio Córdova 
+        founded it in 1860 in the mouth of the Bulanon River. Later, by the order of the Spanish
+        governor the town was transferred[clarification needed] to Pueblo de Magallanes (now known as Old Sagay)
+        in honor of Ferdinand Magellan.
+      </p>
+    </div>
+  </section>
+
+  <!-- 3. Featured Highlights -->
+  <section class="bg-surface py-20">
+    <div class="mx-auto max-w-6xl px-5">
+      <h2 class="text-3xl font-bold md:text-4xl">Featured Highlights</h2>
+      <ul class="mt-8 grid gap-5 md:grid-cols-3">
+        {highlights.map((h) => (
+          <li class="rounded-2xl border border-line bg-page p-6 transition-transform hover:-translate-y-1">
+            <p class="text-xs font-bold uppercase tracking-wider text-accent">{h.kind}</p>
+            <p class="mt-2 font-display text-xl font-bold">{h.title}</p>
+            <p class="mt-3 text-sm leading-6 text-muted">{h.description}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. Navigation prompt -->
+  <section class="mx-auto max-w-6xl px-5 py-20 text-center">
+    <h2 class="text-3xl font-bold">Ready to plan your trip?</h2>
+    <div class="mt-6 flex flex-wrap justify-center gap-3">
+      <a href="/landmarks" class="rounded-full bg-navy-900 px-6 py-3 font-medium text-shell-100 hover:bg-navy-700 dark:bg-shell-100 dark:text-navy-900 dark:hover:bg-shell-200">All Landmarks</a>
+      <a href="/festivals" class="rounded-full bg-navy-900 px-6 py-3 font-medium text-shell-100 hover:bg-navy-700 dark:bg-shell-100 dark:text-navy-900 dark:hover:bg-shell-200">All Festivals</a>
+      <a href="/visit" class="rounded-full bg-cta px-6 py-3 font-bold text-on-cta hover:bg-cta-hover">Visitor Guide</a>
+    </div>
+  </section>
+</BaseLayout>

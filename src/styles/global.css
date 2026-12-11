@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+/* Class-based dark mode: <html class="dark"> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ───────── Design tokens: 60-30-10 ─────────
+   60%  Shell White  → page backgrounds
+   30%  Deep Navy    → hero, footer, text, structure
+   10%  Reef Teal / Coral → accents, links, CTAs
+*/
+@theme {
+  /* Shell White (60) */
+  --color-shell-50: #fbf9f4;
+  --color-shell-100: #f5f1e8;
+  --color-shell-200: #e9e2d2;
+  --color-shell-300: #d6ccb6;
+
+  /* Deep Navy (30) */
+  --color-navy-950: #07152b;
+  --color-navy-900: #0b1f3a;
+  --color-navy-800: #12305a;
+  --color-navy-700: #1d4272;
+
+  /* Reef Teal (10) */
+  --color-reef-400: #3cc4bc;
+  --color-reef-500: #1a9a98;
+  --color-reef-600: #127c7c;
+
+  /* Coral (10) */
+  --color-coral-400: #ff8a70;
+  --color-coral-500: #f2674b;
+  --color-coral-600: #d94e33;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+}
+
+/* Semantic tokens — light values */
+:root {
+  --page: var(--color-shell-50);
+  --surface: var(--color-shell-100);
+  --ink: var(--color-navy-900);
+  --muted: #4a5b73;
+  --line: var(--color-shell-200);
+  --accent: var(--color-reef-600);
+  --cta: var(--color-coral-500);
+  --cta-hover: var(--color-coral-400);
+  --on-cta: var(--color-navy-950);
+}
+
+/* Semantic tokens — dark values */
+.dark {
+  --page: var(--color-navy-950);
+  --surface: var(--color-navy-900);
+  --ink: var(--color-shell-100);
+  --muted: #a9b8cc;
+  --line: var(--color-navy-800);
+  --accent: var(--color-reef-400);
+}
+
+/* Expose semantic tokens as Tailwind utilities (bg-page, text-ink, …) */
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-cta: var(--cta);
+  --color-cta-hover: var(--cta-hover);
+  --color-on-cta: var(--on-cta);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-page text-ink font-sans antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-display tracking-tight;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-coral-500);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+}

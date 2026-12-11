@@ -1,0 +1,38 @@
+---
+const year = new Date().getFullYear();
+const links = [
+  { href: "/landmarks", label: "Landmarks" },
+  { href: "/festivals", label: "Festivals" },
+  { href: "/visit", label: "Visit" },
+];
+---
+
+<footer class="border-t border-line bg-navy-900 text-shell-100">
+  <div class="mx-auto grid max-w-6xl gap-10 px-5 py-12 md:grid-cols-[1.4fr_0.8fr_1fr]">
+    <div>
+      <p class="font-display text-xl font-bold">Sagay City</p>
+      <p class="mt-2 max-w-xs text-sm text-shell-300">
+        Marine Reserve &amp; Sinigayan Cultural Guide. Negros Occidental, Philippines.
+      </p>
+    </div>
+
+    <nav aria-label="Footer">
+      <p class="text-sm font-bold uppercase tracking-wider text-reef-400">Explore</p>
+      <ul class="mt-3 space-y-2 text-sm">
+        {links.map((l) => (
+          <li><a href={l.href} class="hover:text-coral-400">{l.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div>
+      <p class="text-sm font-bold uppercase tracking-wider text-reef-400">Travel kindly</p>
+      <p class="mt-3 text-sm text-shell-300">
+        Sagay Marine Reserve is protected. Please do not touch corals, feed fish, or leave waste behind.
+      </p>
+    </div>
+  </div>
+  <div class="border-t border-navy-800 px-5 py-4 text-center text-xs text-shell-300">
+    &copy; {year} Sagay City Heritage Guide. An educational project, not an official tourism site.
+  </div>
+</footer>

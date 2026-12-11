@@ -1,0 +1,38 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const landmarks = [
+  { name: "Carbin Reef", note: "Marine sanctuary", description: "A wide, shallow reef and sandbar known for clear water and marine conservation." },
+  { name: "Suyac Island Mangrove Eco-Park", note: "Eco-tourism", description: "An island mangrove walkway where visitors can observe coastal life up close." },
+  { name: "Museo Sang Bata sa Negros", note: "Heritage", description: "A learning museum focused on children, local history and community voices." },
+];
+---
+
+<BaseLayout title="Heritage & Landmarks">
+  <section class="relative overflow-hidden bg-navy-900 text-shell-100">
+    <div class="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-reef-500/30 blur-3xl"></div>
+    <div class="relative mx-auto max-w-6xl px-5 py-16 md:py-24">
+      <p class="text-sm font-bold uppercase tracking-widest text-reef-400">Explore</p>
+      <h1 class="mt-3 text-4xl font-bold md:text-6xl">Heritage & Landmarks</h1>
+      <p class="mt-4 max-w-2xl text-lg text-shell-200">Reefs, mangroves and museums that tell the story of Sagay.</p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-5 py-16">
+    <div class="flex items-end justify-between gap-4">
+      <div>
+        <p class="text-sm font-bold uppercase tracking-widest text-accent">Discover</p>
+        <h2 class="mt-2 text-3xl font-bold">Featured Places</h2>
+      </div>
+    </div>
+    <ul class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {landmarks.map((place) => (
+        <li class="rounded-2xl border border-line bg-surface p-6">
+          <p class="text-xs font-bold uppercase tracking-wider text-accent">{place.note}</p>
+          <h3 class="mt-3 font-display text-xl font-bold">{place.name}</h3>
+          <p class="mt-3 text-sm leading-6 text-muted">{place.description}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>
