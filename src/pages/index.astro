@@ -2,9 +2,9 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const highlights = [
-  { title: "Carbin Reef", kind: "Marine landmark", description: "A restored reef ecosystem and iconic sandbar in the Sagay Marine Reserve." },
-  { title: "Suyac Island Mangrove", kind: "Nature park", description: "Walk through a protected mangrove forest alive with birds and coastal wildlife." },
-  { title: "Sinigayan Festival", kind: "Culture", description: "Celebrate Sagay's sea, harvest and community through music and color." },
+  { title: "Carbin Reef", kind: "Marine landmark", image: "/carbin-reef.png", description: "A restored reef ecosystem and iconic sandbar in the Sagay Marine Reserve." },
+  { title: "Suyac Island Mangrove", kind: "Nature park", image: "/suyac-island-mangrove.png", description: "Walk through a protected mangrove forest alive with birds and coastal wildlife." },
+  { title: "Sinigayan Festival", kind: "Culture", image: "/sinigayan-festival.png", description: "Celebrate Sagay's sea, harvest and community through music and color." },
 ];
 ---
 
@@ -52,10 +52,18 @@ const highlights = [
       <h2 class="text-3xl font-bold md:text-4xl">Featured Highlights</h2>
       <ul class="mt-8 grid gap-5 md:grid-cols-3">
         {highlights.map((h) => (
-          <li class="rounded-2xl border border-line bg-page p-6 transition-transform hover:-translate-y-1">
-            <p class="text-xs font-bold uppercase tracking-wider text-accent">{h.kind}</p>
-            <p class="mt-2 font-display text-xl font-bold">{h.title}</p>
-            <p class="mt-3 text-sm leading-6 text-muted">{h.description}</p>
+          <li class="overflow-hidden rounded-2xl border border-line bg-page transition-transform hover:-translate-y-1">
+            <img
+              src={h.image}
+              alt={h.title}
+              class="aspect-[4/3] h-auto w-full object-cover"
+              loading="lazy"
+            />
+            <div class="p-6">
+              <p class="text-xs font-bold uppercase tracking-wider text-accent">{h.kind}</p>
+              <p class="mt-2 font-display text-xl font-bold">{h.title}</p>
+              <p class="mt-3 text-sm leading-6 text-muted">{h.description}</p>
+            </div>
           </li>
         ))}
       </ul>
