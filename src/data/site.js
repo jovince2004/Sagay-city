@@ -10,3 +10,10 @@ export const navLinks = [
   { href: "/festivals", label: "Festivals" },
   { href: "/visit", label: "Visit" },
 ];
+
+export const contactTopics = [
+  "Trip planning",
+  "Festival information",
+  "Marine reserve tours",
+  "Visitor feedback",
+];

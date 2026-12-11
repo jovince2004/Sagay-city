@@ -1,31 +1,32 @@
 ---
-const topics = ["Trip planning", "Festival information", "Marine reserve tours", "Visitor feedback"];
+import { contactTopics } from "../data/site.js";
+
 const field =
   "mt-1 w-full rounded-lg border border-line bg-page px-4 py-3 text-ink placeholder:text-muted focus:border-accent";
 ---
 
-<form id="contact-form" class="space-y-5" novalidate>
+<form id="contact-form" action="/api/contact" method="POST" class="space-y-5" novalidate>
   <div class="grid gap-5 sm:grid-cols-2">
     <div>
       <label for="name" class="text-sm font-bold">Full name</label>
-      <input id="name" name="name" type="text" required autocomplete="name" class={field} placeholder="Juan Dela Cruz" />
+      <input id="name" name="name" type="text" required minlength="1" maxlength="100" autocomplete="name" class={field} placeholder="Juan Dela Cruz" />
     </div>
     <div>
       <label for="email" class="text-sm font-bold">Email</label>
-      <input id="email" name="email" type="email" required autocomplete="email" class={field} placeholder="you@example.com" />
+      <input id="email" name="email" type="email" required maxlength="200" autocomplete="email" class={field} placeholder="you@example.com" />
     </div>
   </div>
 
   <div>
     <label for="topic" class="text-sm font-bold">Topic</label>
     <select id="topic" name="topic" class={field}>
-      {topics.map((t) => <option value={t}>{t}</option>)}
+      {contactTopics.map((topic) => <option value={topic}>{topic}</option>)}
     </select>
   </div>
 
   <div>
     <label for="message" class="text-sm font-bold">Message</label>
-    <textarea id="message" name="message" rows="5" required maxlength="1000" class={field} placeholder="Tell us about your trip or feedback…"></textarea>
+    <textarea id="message" name="message" rows="5" required maxlength="2000" class={field} placeholder="Tell us about your trip or feedback…"></textarea>
   </div>
 
   <!-- Honeypot: hidden from people, bots tend to fill it (checked on the server in the Resend bonus) -->
@@ -37,31 +38,4 @@ const field =
   <button type="submit" class="rounded-full bg-cta px-8 py-3 font-bold text-on-cta transition-colors hover:bg-cta-hover">
     Send message
   </button>
-  <p id="form-status" role="status" aria-live="polite" class="min-h-6 text-sm font-medium text-accent"></p>
 </form>
-
-<script>
-  const form = document.getElementById("contact-form") as HTMLFormElement | null;
-  const status = document.getElementById("form-status");
-
-  form?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    if (!form.checkValidity()) {
-      form.reportValidity();
-      return;
-    }
-
-    const data = new FormData(form);
-    if (String(data.get("website") ?? "").trim()) return;
-
-    const name = String(data.get("name") ?? "").trim();
-    const email = String(data.get("email") ?? "").trim();
-    const topic = String(data.get("topic") ?? "").trim();
-    const message = String(data.get("message") ?? "").trim();
-    const subject = encodeURIComponent(`Sagay City inquiry: ${topic}`);
-    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
-
-    if (status) status.textContent = "Opening your email app...";
-    window.location.href = `mailto:sagaycityinfo@yahoo.com?subject=${subject}&body=${body}`;
-  });
-</script>

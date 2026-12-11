@@ -1,0 +1,18 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Message not sent">
+  <section class="mx-auto max-w-xl px-5 py-24 text-center">
+    <h1 class="text-4xl font-bold">Something went wrong</h1>
+    <p class="mt-4 text-lg text-muted">
+      We could not send your message. Please check the form and try again.
+    </p>
+    <a
+      href="/visit#inquiry"
+      class="mt-8 inline-block rounded-full bg-navy-900 px-6 py-3 font-bold text-shell-100 transition-colors hover:bg-navy-700 dark:bg-shell-100 dark:text-navy-900"
+    >
+      Back to the inquiry form
+    </a>
+  </section>
+</BaseLayout>
