@@ -54,9 +54,18 @@ const fullTitle = title === "Home" ? "Sagay City Guide" : `${title} · Sagay Cit
       Skip to content
     </a>
     <Header />
+    <div
+      data-scroll-progress
+      aria-hidden="true"
+      class="pointer-events-none fixed left-0 top-0 z-50 h-1 w-full origin-left scale-x-0 bg-reef-500"
+    ></div>
     <main id="main" class="flex-1">
       <slot />
     </main>
     <Footer />
   </body>
 </html>
+
+<script>
+  import "../scripts/animations.js";
+</script>
